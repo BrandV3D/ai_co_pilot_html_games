@@ -1,0 +1,14 @@
+#!/bin/sh
+# Starts Brand V OS full screen. When Brand V OS is closed, the computer shuts down.
+export BRANDVOS_KIOSK=1
+export XDG_SESSION_TYPE=wayland
+export ELECTRON_OZONE_PLATFORM_HINT=wayland
+
+cage -d -- /opt/brandvos/app/brandvos --ozone-platform=wayland --enable-features=UseOzonePlatform
+
+# For troubleshooting, create /etc/brandvos/stay-on-exit to get a terminal instead of shutting down.
+# (Ctrl+Alt+F2 always opens a terminal on the second console.)
+if [ -f /etc/brandvos/stay-on-exit ]; then
+  exit 0
+fi
+systemctl poweroff
